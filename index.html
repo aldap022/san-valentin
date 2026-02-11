@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nosotros 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn, #yesBtn2{
+    background:white;
+    color:black;
+}
+
+#noBtn2{
+    background:#222;
+    color:white;
+    position:relative;
+}
+
+.hidden{
+    display:none;
+}
+
+.photo{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 30px rgba(255,105,180,0.6);
+}
+
+.heart{
+    position:absolute;
+    color:#ff4e8b;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform: translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform: translateY(-10vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ESCENA 1 -->
+<div class="container" id="scene1">
+    <h2>¿Puedo hacerte una pregunta? 💭</h2>
+    <button id="yesBtn">Sí</button>
+    <button id="noBtn">No</button>
+</div>
+
+<!-- ESCENA 2 -->
+<div class="container hidden" id="scene2">
+    <h2>
+        Desde que llegaste a mi vida,
+        todo cambió de una manera hermosa.
+        No fue casualidad... fue especial. 💫
+    </h2>
+    <button id="continueBtn">Continuar 💖</button>
+</div>
+
+<!-- ESCENA 3 -->
+<div class="container hidden" id="scene3">
+    <h2>¿Quieres ser mi San Valentín? 💖</h2>
+    <button id="yesBtn2">Sí 💕</button>
+    <button id="noBtn2">No 😈</button>
+</div>
+
+<!-- FINAL -->
+<div class="container hidden" id="finalScreen">
+    <video class="photo" autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+</video>
+
+    <h3>
+        Gracias por existir.Atesoro todo 
+        lo que hemos vivido juntos y lo que aún nos queda por vivir.
+        Contigo quiero todos mis próximos San Valentines.
+        Te quiero muchísimo 💖
+    </h3>
+</div>
+
+<audio id="music" src="Amor.mp3" loop></audio>
+
+<script>
+const scene1 = document.getElementById("scene1");
+const scene2 = document.getElementById("scene2");
+const scene3 = document.getElementById("scene3");
+const finalScreen = document.getElementById("finalScreen");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const continueBtn = document.getElementById("continueBtn");
+
+const yesBtn2 = document.getElementById("yesBtn2");
+const noBtn2 = document.getElementById("noBtn2");
+
+const music = document.getElementById("music");
+
+/* ESCENA 1 - Empieza música aquí */
+yesBtn.addEventListener("click", () => {
+    music.volume = 0;
+    music.play();
+    fadeMusic();
+    scene1.classList.add("hidden");
+    scene2.classList.remove("hidden");
+});
+
+/* NO de escena 1 no hace nada */
+noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+});
+
+/* ESCENA 2 */
+continueBtn.addEventListener("click", () => {
+    scene2.classList.add("hidden");
+    scene3.classList.remove("hidden");
+});
+
+/* ESCENA 3 */
+yesBtn2.addEventListener("click", () => {
+    scene3.classList.add("hidden");
+    finalScreen.classList.remove("hidden");
+    createHearts();
+});
+
+/* NO se mueve cerca y no se deja presionar */
+function moveButton(){
+    const x = Math.random() * 60 - 30;
+    const y = Math.random() * 30 - 15;
+    noBtn2.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+noBtn2.addEventListener("touchstart", moveButton);
+noBtn2.addEventListener("mouseover", moveButton);
+noBtn2.addEventListener("click", (e)=> e.preventDefault());
+
+/* Fade suave de música */
+function fadeMusic(){
+    let vol = 0;
+    const interval = setInterval(() => {
+        if(vol < 1){
+            vol += 0.05;
+            music.volume = vol;
+        } else {
+            clearInterval(interval);
+        }
+    }, 200);
+}
+
+/* Corazones */
+function createHearts(){
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 15 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
